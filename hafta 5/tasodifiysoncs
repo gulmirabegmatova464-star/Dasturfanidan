@@ -1,1 +1,24 @@
+C#
+
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        Random tasodif = new Random();
+
+        int[] sonlar = new int[5];
+
+        for (int i = 0; i < sonlar.Length; i++)
+        {
+            sonlar[i] = tasodif.Next(1, 7);
+        }
+
+        foreach (int son in sonlar)
+        {
+            Console.WriteLine(son);
+        }
+    }
+}
 
