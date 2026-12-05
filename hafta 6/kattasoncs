@@ -1,1 +1,30 @@
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        Console.Write("Birinchi sonni kiriting: ");
+        int birinchiSon = int.Parse(Console.ReadLine());
+
+        Console.Write("Ikkinchi sonni kiriting: ");
+        int ikkinchiSon = int.Parse(Console.ReadLine());
+
+        int natija = Katta(birinchiSon, ikkinchiSon);
+
+        Console.WriteLine($"Eng katta son: {natija}");
+    }
+
+    static int Katta(int a, int b)
+    {
+        if (a > b)
+        {
+            return a;
+        }
+        else
+        {
+            return b;
+        }
+    }
+}
 
