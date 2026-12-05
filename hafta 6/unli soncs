@@ -1,1 +1,39 @@
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        Console.Write("Matn kiriting: ");
+        string matn = Console.ReadLine();
+
+        int unliSoni = UnliHarflarniHisobla(matn);
+
+        Console.WriteLine($"Kiritilgan matnda {unliSoni} ta unli harf bor.");
+    }
+
+    static int UnliHarflarniHisobla(string satr)
+    {
+        int hisoblagich = 0;
+        // Katta va kichik harflarni alohida tekshirmaslik uchun barchasini kichik harfga o'tkazamiz
+        string kichikSatr = satr.ToLower();
+
+        for (int i = 0; i < kichikSatr.Length; i++)
+        {
+            char belgi = kichikSatr[i];
+
+            // Avval belgining haqiqatan ham harf ekanligini tekshiramiz
+            if (char.IsLetter(belgi))
+            {
+                // O'zbek tilidagi unli harflar: a, e, i, o, u (o' harfi ham tarkibida 'o' bo'lgani uchun unli sanaladi)
+                if (belgi == 'a' || belgi == 'e' || belgi == 'i' || belgi == 'o' || belgi == 'u')
+                {
+                    hisoblagich++;
+                }
+            }
+        }
+
+        return hisoblagich;
+    }
+}
 
