@@ -1,1 +1,28 @@
+using System;
 
+class Program
+{
+    static void Main()
+    {
+        Console.Write("Uy hayvoningiz bormi? (true/false): ");
+        bool hayvonBormi = bool.Parse(Console.ReadLine());
+
+        Console.Write("Hayvon nomi: ");
+        string hayvonNomi = Console.ReadLine();
+
+        Console.Write("Hayvon turi (masalan, mushuk, kuchuk): ");
+        string hayvonTuri = Console.ReadLine();
+
+        Console.Write("Hayvon yoshi: ");
+        int hayvonYoshi = int.Parse(Console.ReadLine());
+
+        Console.WriteLine("\n**********************************");
+        Console.WriteLine("       UY HAYVONI PROFILI         ");
+        Console.WriteLine("**********************************");
+        Console.WriteLine($"Uy hayvoni bormi: {hayvonBormi}");
+        Console.WriteLine($"Nomi:             {hayvonNomi}");
+        Console.WriteLine($"Turi:             {hayvonTuri}");
+        Console.WriteLine($"Yoshi:            {hayvonYoshi} yosh");
+        Console.WriteLine("**********************************");
+    }
+}
