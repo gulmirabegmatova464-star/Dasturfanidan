@@ -1,1 +1,21 @@
+using System;
 
+class Program
+{
+    static void Main()
+    {
+        int son;
+
+        do
+        {
+            Console.Write("Son kiriting (0 chiqish uchun): ");
+            son = int.Parse(Console.ReadLine());
+
+            Console.WriteLine("Siz kiritgan son: " + son);
+
+        }
+        while (son != 0);
+
+        Console.WriteLine("Dastur tugadi!");
+    }
+}
