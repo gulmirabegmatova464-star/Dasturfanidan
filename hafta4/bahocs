@@ -1,1 +1,32 @@
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        Console.Write("Ballni kiriting: ");
+        int ball = int.Parse(Console.ReadLine());
+
+        if (ball < 0 || ball > 100)
+        {
+            Console.WriteLine("Noto'g'ri ball kiritildi!");
+        }
+        else if (ball >= 86)
+        {
+            Console.WriteLine("Baho: 5 (A'lo)");
+        }
+        else if (ball >= 71)
+        {
+            Console.WriteLine("Baho: 4 (Yaxshi)");
+        }
+        else if (ball >= 55)
+        {
+            Console.WriteLine("Baho: 3 (Qoniqarli)");
+        }
+        else
+        {
+            Console.WriteLine("Baho: 2 (Qoniqarsiz)");
+        }
+    }
+}
 
