@@ -1,1 +1,28 @@
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        Console.Write("Birinchi sonni kiriting: ");
+        int a = int.Parse(Console.ReadLine());
+
+        Console.Write("Ikkinchi sonni kiriting: ");
+        int b = int.Parse(Console.ReadLine());
+
+        Console.WriteLine("Yig'indisi = " + (a + b));
+        Console.WriteLine("Ayirmasi = " + (a - b));
+        Console.WriteLine("Ko'paytmasi = " + (a * b));
+
+        if (b != 0)
+        {
+            Console.WriteLine("Bo'linmasi = " + ((double)a / b));
+            Console.WriteLine("Qoldig'i = " + (a % b));
+        }
+        else
+        {
+            Console.WriteLine("Nolga bo'lish mumkin emas!");
+        }
+    }
+}
 
