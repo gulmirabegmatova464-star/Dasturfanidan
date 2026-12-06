@@ -1,1 +1,17 @@
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        Console.Write("Son kiriting: ");
+        int a = int.Parse(Console.ReadLine());
+
+        string natija = (a % 2 == 0)
+            ? "Juft son"
+            : "Toq son";
+
+        Console.WriteLine(natija);
+    }
+}
 
