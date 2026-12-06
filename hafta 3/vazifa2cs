@@ -1,1 +1,17 @@
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        Console.Write("Son kiriting: ");
+
+        int a = int.Parse(Console.ReadLine());
+
+        double b = (double)a;
+
+        Console.WriteLine("Butun son: " + a);
+        Console.WriteLine("Double son: " + b);
+    }
+}
 
