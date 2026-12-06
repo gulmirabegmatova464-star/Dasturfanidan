@@ -1,1 +1,15 @@
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        // Kamida 4 ta amaldan (/, *, +, -) iborat ifoda
+        int natija = 10 + 18 / 3 * 2 - 4;
+
+        // Dastur hisoblagan natijani ekranga chiqaramiz
+        Console.WriteLine("Ifoda: 10 + 18 / 3 * 2 - 4");
+        Console.WriteLine("Dastur hisoblagan natija: " + natija);
+    }
+}
 
