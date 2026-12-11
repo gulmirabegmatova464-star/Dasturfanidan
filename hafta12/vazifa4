@@ -1,0 +1,110 @@
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        while (true)
+        {
+            Console.WriteLine("\n========================================");
+            Console.WriteLine("   MENING C# PORTFOLIO LOYIHAM");
+            Console.WriteLine("   Talaba: Begmatova Gulmira (862-26)");
+            Console.WriteLine("========================================");
+            Console.WriteLine("1. Parol kuchliligini tekshirish");
+            Console.WriteLine("2. Faktorialni hisoblash (Rekursiv va Iterativ)");
+            Console.WriteLine("3. Eng katta sonni topish (params)");
+            Console.WriteLine("0. Dasturdan chiqish");
+            Console.Write("Bo'limni tanlang (0-3): ");
+
+            string tanlov = Console.ReadLine();
+
+            if (tanlov == "0")
+            {
+                Console.WriteLine("Dastur yakunlandi. Xayr!");
+                break;
+            }
+            else if (tanlov == "1")
+            {
+                Console.Write("Tekshirish uchun parol kiriting: ");
+                string p = Console.ReadLine();
+                if (ParolniTekshir(p))
+                    Console.WriteLine("Natija: Parol KUCHLI!");
+                else
+                    Console.WriteLine("Natija: Parol KUCHSIZ!");
+            }
+            else if (tanlov == "2")
+            {
+                Console.Write("Son kiriting: ");
+                int s = int.Parse(Console.ReadLine());
+                Console.WriteLine("Rekursiv natija: " + FaktorialRekursiv(s));
+                Console.WriteLine("Iterativ natija: " + FaktorialIterativ(s));
+            }
+            else if (tanlov == "3")
+            {
+                Console.Write("Nechta son kiritmoqchisiz? ");
+                int n = int.Parse(Console.ReadLine());
+                int[] kiritilganSonlar = new int[n];
+
+                for (int i = 0; i < n; i++)
+                {
+                    Console.Write((i + 1) + "-sonni kiriting: ");
+                    kiritilganSonlar[i] = int.Parse(Console.ReadLine());
+                }
+
+                int max = EngKattaSonniTop(kiritilganSonlar);
+                Console.WriteLine("Eng katta son: " + max);
+            }
+            else
+            {
+                Console.WriteLine("Noto'g'ri tanlov! Qaytadan urinib ko'ring.");
+            }
+        }
+    }
+
+    static bool ParolniTekshir(string matn)
+    {
+        if (matn.Length < 8) return false;
+
+        bool katta = false, kichik = false, raqam = false, maxsus = false;
+        string belgilar = "!@#$%";
+
+        for (int i = 0; i < matn.Length; i++)
+        {
+            if (char.IsUpper(matn[i])) katta = true;
+            else if (char.IsLower(matn[i])) kichik = true;
+            else if (char.IsDigit(matn[i])) raqam = true;
+            else if (belgilar.Contains(matn[i])) maxsus = true;
+        }
+
+        return katta && kichik && raqam && maxsus;
+    }
+
+    static long FaktorialRekursiv(int n)
+    {
+        if (n <= 1) return 1;
+        return n * FaktorialRekursiv(n - 1);
+    }
+
+    static long FaktorialIterativ(int n)
+    {
+        long natija = 1;
+        for (int i = 1; i <= n; i++)
+        {
+            natija = natija * i;
+        }
+        return natija;
+    }
+
+    static int EngKattaSonniTop(params int[] sonlar)
+    {
+        int engKatta = sonlar[0];
+        for (int i = 1; i < sonlar.Length; i++)
+        {
+            if (sonlar[i] > engKatta)
+            {
+                engKatta = sonlar[i];
+            }
+        }
+        return engKatta;
+    }
+    }
