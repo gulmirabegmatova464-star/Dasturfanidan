@@ -1,0 +1,27 @@
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        Console.Write("Parolni kiriting: ");
+        string parol = Console.ReadLine();
+
+        bool natija = ParolniTekshir(parol);
+
+        if (natija == true)
+        {
+            Console.WriteLine("Parol kuchli va barcha talablarga javob beradi!");
+        }
+        else
+        {
+            Console.WriteLine("Parol kuchsiz! Kamida 8 ta belgi, katta harf, kichik harf, raqam va (!@#$%) belgilaridan biri bo'lishi shart.");
+        }
+    }
+
+    static bool ParolniTekshir(string matn)
+    {
+        // 1. Uzunlikni tekshirish
+        if (matn.Length < 8)
+        {
+            return false
