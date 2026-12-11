@@ -1,0 +1,33 @@
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        // Metodga 5 ta son uzatib ko'ramiz
+        int katta1 = EngKattaSonniTop(14, 89, 23, 105, 42);
+        Console.WriteLine("Birinchi to'plamdagi eng katta son: " + katta1);
+
+        // Metodga 3 ta son uzatib ko'ramiz
+        int katta2 = EngKattaSonniTop(-5, -12, -2);
+        Console.WriteLine("Ikkinchi to'plamdagi eng katta son: " + katta2);
+    }
+
+    // params parametri doimo oxirgi o'rinda yoziladi
+    static int EngKattaSonniTop(params int[] sonlar)
+    {
+        // Dastlab birinchi elementni eng katta deb olamiz
+        int engKatta = sonlar[0];
+
+        // Qolgan barcha sonlar bilan solishtirib chiqamiz
+        for (int i = 1; i < sonlar.Length; i++)
+        {
+            if (sonlar[i] > engKatta)
+            {
+                engKatta = sonlar[i];
+            }
+        }
+
+        return engKatta;
+    }
+    }
