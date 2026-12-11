@@ -1,0 +1,47 @@
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        Console.Write("Faktorialini hisoblash uchun musbat son kiriting: ");
+        int son = int.Parse(Console.ReadLine());
+
+        long rekursivNatija = FaktorialRekursiv(son);
+        long iterativNatija = FaktorialIterativ(son);
+
+        Console.WriteLine("Rekursiv usul natijasi: " + rekursivNatija);
+        Console.WriteLine("Iterativ (sikl) usul natijasi: " + iterativNatija);
+
+        if (rekursivNatija == iterativNatija)
+        {
+            Console.WriteLine("Ikkala usul natijasi bir xil va to'g'ri!");
+        }
+    }
+
+    // 1. Rekursiv usul (metod o'zini o'zi chaqiradi)
+    static long FaktorialRekursiv(int n)
+    {
+        // Baza holati: 0! = 1 va 1! = 1
+        if (n <= 1)
+        {
+            return 1;
+        }
+        
+        // Rekursiv qadam
+        return n * FaktorialRekursiv(n - 1);
+    }
+
+    // 2. Iterativ usul (for sikli yordamida)
+    static long FaktorialIterativ(int n)
+    {
+        long kopaytma = 1;
+
+        for (int i = 1; i <= n; i++)
+        {
+            kopaytma = kopaytma * i;
+        }
+
+        return kopaytma;
+    }
+    }
