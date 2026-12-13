@@ -1,0 +1,20 @@
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        // Bu mening ismim
+        string ism = "Gulmira";
+
+        // Bu mening yoshim
+        int yosh = 42;
+
+        /* Bu mening guruhim.
+           Men C# dasturlash tilini o‘rganyapman.
+           Dastur ma'lumotlarni ekranga chiqaradi. */
+
+        Console.WriteLine(ism);
+        Console.WriteLine(yosh);
+    }
+}
