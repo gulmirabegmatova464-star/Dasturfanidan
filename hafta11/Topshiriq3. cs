@@ -1,0 +1,44 @@
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        string[] kunlar =
+        {
+            "Dushanba", "Seshanba", "Chorshanba",
+            "Payshanba", "Juma", "Shanba", "Yakshanba"
+        };
+
+        string[][] vazifalar = new string[7][];
+
+        for (int i = 0; i < 7; i++)
+        {
+            Console.Write(kunlar[i] + " kuni vazifalar soni: ");
+            int n = int.Parse(Console.ReadLine());
+
+            vazifalar[i] = new string[n];
+
+            for (int j = 0; j < n; j++)
+            {
+                Console.Write($"{j + 1}-vazifa: ");
+                vazifalar[i][j] = Console.ReadLine();
+            }
+        }
+
+        int max = 0;
+        int maxKun = 0;
+
+        for (int i = 0; i < 7; i++)
+        {
+            if (vazifalar[i].Length > max)
+            {
+                max = vazifalar[i].Length;
+                maxKun = i;
+            }
+        }
+
+        Console.WriteLine("Eng ko'p vazifali kun: " + kunlar[maxKun]);
+        Console.WriteLine("Vazifalar soni: " + max);
+    }
+}
