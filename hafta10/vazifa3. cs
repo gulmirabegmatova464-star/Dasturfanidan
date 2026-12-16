@@ -1,0 +1,31 @@
+using System;
+
+class Program
+{
+    static void Main()
+    {
+        int[] ballar = { 5, 4, 3, 2, 5, 3, 4 };
+
+        int yigindi = 0;
+
+        for (int i = 0; i < ballar.Length; i++)
+        {
+            yigindi = yigindi + ballar[i];
+        }
+
+        double ortacha = (double)yigindi / ballar.Length;
+
+        int soni = 0;
+
+        for (int i = 0; i < ballar.Length; i++)
+        {
+            if (ballar[i] < ortacha)
+            {
+                soni++;
+            }
+        }
+
+        Console.WriteLine("O'rtacha ball: " + ortacha);
+        Console.WriteLine("O'rtachadan past ball olganlar: " + soni);
+    }
+}
